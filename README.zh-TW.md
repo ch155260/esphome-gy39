@@ -593,7 +593,8 @@ ESPHome 在 `temperature`、`humidity` 上設定的 `filters`，只會改變發�
 | UART：`Timeout waiting for GY-39 response` | TX/RX 沒有交叉接、`baud_rate` 設錯、logger 佔用了 UART0（ESP8266），或是 S0 接了地（變成 I2C 模式） |
 | UART：`Checksum mismatch` | 雜訊干擾或鮑率不一致。把線縮短，並確認有共地 |
 | UART：改過鮑率之後收不到資料 | 如果之前送過 115200 的指令（`A5 AF 54`），要把 `baud_rate` 改成 `115200` |
-| I2C：`Communication with GY-39 failed` | S0 沒有在**上電前**接地。把模組斷電重開，並確認 `scan: true` 有掃到 0x5B |
+| I2C：`GY-39 not ready at boot, will keep retrying` | 只出現一次就沒關係：模組上電後比較慢才回應。元件會繼續讀取，第一次讀到就自動恢復 |
+| I2C：每次更新都出現 `Reading GY-39 registers failed` | S0 沒有在**上電前**接地。把模組斷電重開，並確認 `scan: true` 有掃到 0x5B |
 | I2C：偶爾讀取失敗 | 把 `frequency` 再調低（例如 50 kHz 或 20 kHz）、縮短線長、加上拉電阻 |
 | 溫度偏高 | 自熱問題，請參考[使用建議](#使用建議) |
 

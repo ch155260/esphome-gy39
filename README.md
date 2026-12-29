@@ -592,7 +592,8 @@ The trends do not need this, because a constant offset cancels out.
 | UART: `Timeout waiting for GY-39 response` | TX/RX not crossed, wrong `baud_rate`, the logger occupying UART0 (ESP8266), or S0 tied to GND (I2C mode) |
 | UART: `Checksum mismatch` | Electrical noise or a baud mismatch. Shorten the wires and check the ground |
 | UART: no data after changing the baud rate | If you sent the 115200 command (`A5 AF 54`) earlier, set `baud_rate: 115200` |
-| I2C: `Communication with GY-39 failed` | S0 not tied to GND **before power-up**. Power-cycle the module. Check that `scan: true` finds 0x5B |
+| I2C: `GY-39 not ready at boot, will keep retrying` | Harmless if it appears once: the module answered late after power-up. The component keeps polling and recovers on the first good read |
+| I2C: `Reading GY-39 registers failed` on every update | S0 not tied to GND **before power-up**. Power-cycle the module. Check that `scan: true` finds 0x5B |
 | I2C: intermittent read errors | Lower `frequency` (for example 50 kHz or 20 kHz), shorten the wires, add pull-ups |
 | Temperature reads too high | Self-heating, see [Recommendations](#recommendations) |
 

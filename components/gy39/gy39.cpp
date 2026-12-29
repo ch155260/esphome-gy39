@@ -493,9 +493,12 @@ void GY39UARTComponent::dump_config() {
 
 void GY39I2CComponent::setup() {
   uint8_t data[2];
+  // The on-board MCU can take a moment to answer after power-up or after the
+  // bus has just been recovered/scanned. Do not mark the component failed here:
+  // update() keeps retrying and clears the warning on the first good read.
   if (this->read_register(0x00, data, sizeof(data)) != i2c::ERROR_OK) {
-    ESP_LOGE(TAG, "Communication with GY-39 failed (is S0 pulled to GND for I2C mode?)");
-    this->mark_failed();
+    ESP_LOGW(TAG, "GY-39 not ready at boot, will keep retrying (is S0 pulled to GND for I2C mode?)");
+    this->status_set_warning();
   }
 }
 
@@ -523,8 +526,8 @@ void GY39I2CComponent::update() {
 void GY39I2CComponent::dump_config() {
   ESP_LOGCONFIG(TAG, "GY-39 (I2C):");
   LOG_I2C_DEVICE(this);
-  if (this->is_failed())
-    ESP_LOGE(TAG, "Communication with GY-39 failed!");
+  if (this->status_has_warning())
+    ESP_LOGW(TAG, "  No successful read yet / last read failed");
   GY39Component::dump_config();
 }
 
